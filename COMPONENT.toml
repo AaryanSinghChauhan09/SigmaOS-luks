@@ -1,0 +1,30 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-luks"
+kind = "security"
+version = "1.0.0"
+format = "source"
+id = "sigmaos-luks"
+license = "GPL-3.0-or-later"
+description = "LUKS disk encryption helpers for SigmaOS"
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["disk_encryption", "security"]
+depends_on = []
+
+[maturity]
+status = "Stable"
+test_evidence = "Manual testing of LUKS operations"
+next_milestone = "Add TPM integration"
+
+[capabilities]
+contract_version = "1.0.0"
+principles = ["DRY", "KISS", "SOLID"]
