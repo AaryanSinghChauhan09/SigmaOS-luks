@@ -1,0 +1,20 @@
+[package]
+name = "sigmaos_luks"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "SigmaOS component: LUKS disk encryption management"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+dirs = "5.0"
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "1.0"
+
+[[bin]]
+name = "sigmaos-luks"
+path = "src/main.rs"
+
+[dev-dependencies]
+tempfile = "3"
