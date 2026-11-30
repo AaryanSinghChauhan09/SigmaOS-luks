@@ -1,4 +1,4 @@
-use sigmaos_luks::{LuksManager, LuksConfig};
+use sigmaos_luks::{LuksConfig, LuksManager};
 use std::path::PathBuf;
 use std::process;
 
@@ -67,7 +67,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let devices = manager.list_devices();
             println!("LUKS Devices:");
             for device in devices {
-                println!("  {}: LUKS={}, Volumes={}", device.device_path, device.is_luks, device.volumes.len());
+                println!(
+                    "  {}: LUKS={}, Volumes={}",
+                    device.device_path,
+                    device.is_luks,
+                    device.volumes.len()
+                );
             }
             Ok(())
         }
@@ -157,9 +162,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let volumes = manager.list_volumes();
             println!("Encrypted Volumes:");
             for volume in volumes {
-                println!("  {} on {} - Open: {} - Mount: {}",
-                    volume.name, volume.device, volume.is_open,
-                    volume.mount_point.as_deref().unwrap_or("none"));
+                println!(
+                    "  {} on {} - Open: {} - Mount: {}",
+                    volume.name,
+                    volume.device,
+                    volume.is_open,
+                    volume.mount_point.as_deref().unwrap_or("none")
+                );
             }
             Ok(())
         }
@@ -167,9 +176,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let volumes = manager.list_open_volumes();
             println!("Open Volumes:");
             for volume in volumes {
-                println!("  {} on {} - Mount: {}",
-                    volume.name, volume.device,
-                    volume.mount_point.as_deref().unwrap_or("none"));
+                println!(
+                    "  {} on {} - Mount: {}",
+                    volume.name,
+                    volume.device,
+                    volume.mount_point.as_deref().unwrap_or("none")
+                );
             }
             Ok(())
         }

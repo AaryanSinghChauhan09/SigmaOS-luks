@@ -309,10 +309,7 @@ impl LuksManager {
             LuksState::new()
         };
 
-        Ok(Self {
-            state,
-            state_path,
-        })
+        Ok(Self { state, state_path })
     }
 
     /// Saves the current state.
@@ -361,7 +358,11 @@ impl LuksManager {
     }
 
     /// Formats a device with LUKS encryption.
-    pub fn format_device(&mut self, device_path: &str, _config: LuksConfig) -> Result<(), LuksError> {
+    pub fn format_device(
+        &mut self,
+        device_path: &str,
+        _config: LuksConfig,
+    ) -> Result<(), LuksError> {
         if !self.state.devices.contains_key(device_path) {
             self.register_device(device_path.to_string())?;
         }
@@ -374,8 +375,16 @@ impl LuksManager {
     }
 
     /// Adds an encrypted volume to a device.
-    pub fn add_volume(&mut self, device_path: &str, name: String, config: LuksConfig) -> Result<EncryptedVolume, LuksError> {
-        let device = self.state.devices.get_mut(device_path)
+    pub fn add_volume(
+        &mut self,
+        device_path: &str,
+        name: String,
+        config: LuksConfig,
+    ) -> Result<EncryptedVolume, LuksError> {
+        let device = self
+            .state
+            .devices
+            .get_mut(device_path)
             .ok_or_else(|| LuksError::DeviceNotFound(device_path.to_string()))?;
 
         let volume = EncryptedVolume::new(device_path.to_string(), name.clone(), config);
@@ -386,7 +395,10 @@ impl LuksManager {
 
     /// Removes an encrypted volume from a device.
     pub fn remove_volume(&mut self, device_path: &str, name: &str) -> Result<bool, LuksError> {
-        let device = self.state.devices.get_mut(device_path)
+        let device = self
+            .state
+            .devices
+            .get_mut(device_path)
             .ok_or_else(|| LuksError::DeviceNotFound(device_path.to_string()))?;
 
         let removed = device.remove_volume(name).is_some();
@@ -398,7 +410,10 @@ impl LuksManager {
 
     /// Opens an encrypted volume.
     pub fn open_volume(&mut self, device_path: &str, name: &str) -> Result<bool, LuksError> {
-        let device = self.state.devices.get_mut(device_path)
+        let device = self
+            .state
+            .devices
+            .get_mut(device_path)
             .ok_or_else(|| LuksError::DeviceNotFound(device_path.to_string()))?;
 
         if let Some(volume) = device.get_volume_mut(name) {
@@ -412,7 +427,10 @@ impl LuksManager {
 
     /// Closes an encrypted volume.
     pub fn close_volume(&mut self, device_path: &str, name: &str) -> Result<bool, LuksError> {
-        let device = self.state.devices.get_mut(device_path)
+        let device = self
+            .state
+            .devices
+            .get_mut(device_path)
             .ok_or_else(|| LuksError::DeviceNotFound(device_path.to_string()))?;
 
         if let Some(volume) = device.get_volume_mut(name) {
@@ -425,8 +443,16 @@ impl LuksManager {
     }
 
     /// Sets the mount point for a volume.
-    pub fn set_mount_point(&mut self, device_path: &str, name: &str, mount_point: String) -> Result<bool, LuksError> {
-        let device = self.state.devices.get_mut(device_path)
+    pub fn set_mount_point(
+        &mut self,
+        device_path: &str,
+        name: &str,
+        mount_point: String,
+    ) -> Result<bool, LuksError> {
+        let device = self
+            .state
+            .devices
+            .get_mut(device_path)
             .ok_or_else(|| LuksError::DeviceNotFound(device_path.to_string()))?;
 
         if let Some(volume) = device.get_volume_mut(name) {
@@ -440,14 +466,18 @@ impl LuksManager {
 
     /// Lists all encrypted volumes.
     pub fn list_volumes(&self) -> Vec<&EncryptedVolume> {
-        self.state.devices.values()
+        self.state
+            .devices
+            .values()
             .flat_map(|d| d.volumes.iter())
             .collect()
     }
 
     /// Lists open volumes.
     pub fn list_open_volumes(&self) -> Vec<&EncryptedVolume> {
-        self.state.devices.values()
+        self.state
+            .devices
+            .values()
             .flat_map(|d| d.volumes.iter())
             .filter(|v| v.is_open)
             .collect()
@@ -455,7 +485,9 @@ impl LuksManager {
 
     /// Checks if a device is LUKS encrypted.
     pub fn is_luks_device(&self, device_path: &str) -> bool {
-        self.state.devices.get(device_path)
+        self.state
+            .devices
+            .get(device_path)
             .map(|d| d.is_luks)
             .unwrap_or(false)
     }
@@ -495,14 +527,20 @@ mod tests {
     fn test_cipher_parsing() {
         assert_eq!(Cipher::from_str("aes-xts-plain64"), Cipher::AesXtsPlain64);
         assert_eq!(Cipher::from_str("aes-xts-benbi"), Cipher::AesXtsBenbi);
-        assert_eq!(Cipher::from_str("_custom._cipher"), Cipher::Custom("_custom._cipher".to_string()));
+        assert_eq!(
+            Cipher::from_str("_custom._cipher"),
+            Cipher::Custom("_custom._cipher".to_string())
+        );
     }
 
     #[test]
     fn test_hash_algorithm_parsing() {
         assert_eq!(HashAlgorithm::from_str("sha256"), HashAlgorithm::Sha256);
         assert_eq!(HashAlgorithm::from_str("sha512"), HashAlgorithm::Sha512);
-        assert_eq!(HashAlgorithm::from_str("_custom._hash"), HashAlgorithm::Custom("_custom._hash".to_string()));
+        assert_eq!(
+            HashAlgorithm::from_str("_custom._hash"),
+            HashAlgorithm::Custom("_custom._hash".to_string())
+        );
     }
 
     #[test]
@@ -518,11 +556,7 @@ mod tests {
     #[test]
     fn test_encrypted_volume_creation() {
         let config = LuksConfig::default();
-        let volume = EncryptedVolume::new(
-            "/dev/sda1".to_string(),
-            "mydata".to_string(),
-            config,
-        );
+        let volume = EncryptedVolume::new("/dev/sda1".to_string(), "mydata".to_string(), config);
         assert_eq!(volume.device, "/dev/sda1");
         assert_eq!(volume.name, "mydata");
         assert!(!volume.is_open);
@@ -532,11 +566,8 @@ mod tests {
     #[test]
     fn test_encrypted_volume_open_close() {
         let config = LuksConfig::default();
-        let mut volume = EncryptedVolume::new(
-            "/dev/sda1".to_string(),
-            "mydata".to_string(),
-            config,
-        );
+        let mut volume =
+            EncryptedVolume::new("/dev/sda1".to_string(), "mydata".to_string(), config);
 
         volume.open();
         assert!(volume.is_open);
@@ -620,14 +651,24 @@ mod tests {
 
         manager.register_device("/dev/sda1".to_string()).unwrap();
         let config = LuksConfig::default();
-        let volume = manager.add_volume("/dev/sda1", "mydata".to_string(), config).unwrap();
+        let volume = manager
+            .add_volume("/dev/sda1", "mydata".to_string(), config)
+            .unwrap();
 
         assert_eq!(volume.name, "mydata");
-        assert!(manager.get_device("/dev/sda1").unwrap().get_volume("mydata").is_some());
+        assert!(manager
+            .get_device("/dev/sda1")
+            .unwrap()
+            .get_volume("mydata")
+            .is_some());
 
         let removed = manager.remove_volume("/dev/sda1", "mydata").unwrap();
         assert!(removed);
-        assert!(manager.get_device("/dev/sda1").unwrap().get_volume("mydata").is_none());
+        assert!(manager
+            .get_device("/dev/sda1")
+            .unwrap()
+            .get_volume("mydata")
+            .is_none());
     }
 
     #[test]
@@ -638,15 +679,31 @@ mod tests {
 
         manager.register_device("/dev/sda1".to_string()).unwrap();
         let config = LuksConfig::default();
-        manager.add_volume("/dev/sda1", "mydata".to_string(), config).unwrap();
+        manager
+            .add_volume("/dev/sda1", "mydata".to_string(), config)
+            .unwrap();
 
         let opened = manager.open_volume("/dev/sda1", "mydata").unwrap();
         assert!(opened);
-        assert!(manager.get_device("/dev/sda1").unwrap().get_volume("mydata").unwrap().is_open);
+        assert!(
+            manager
+                .get_device("/dev/sda1")
+                .unwrap()
+                .get_volume("mydata")
+                .unwrap()
+                .is_open
+        );
 
         let closed = manager.close_volume("/dev/sda1", "mydata").unwrap();
         assert!(closed);
-        assert!(!manager.get_device("/dev/sda1").unwrap().get_volume("mydata").unwrap().is_open);
+        assert!(
+            !manager
+                .get_device("/dev/sda1")
+                .unwrap()
+                .get_volume("mydata")
+                .unwrap()
+                .is_open
+        );
     }
 
     #[test]
