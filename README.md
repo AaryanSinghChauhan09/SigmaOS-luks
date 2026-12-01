@@ -4,7 +4,7 @@ LUKS disk encryption helpers for SigmaOS.
 
 ## Purpose
 
-Provides tools and utilities for managing LUKS (Linux Unified Key Setup) disk encryption on SigmaOS systems. Inspired by Arch Linux's encryption tools and Omarchy's security features.
+Provides tools and utilities for managing LUKS (Linux Unified Key Setup) disk encryption on SigmaOS systems. Inspired by Arch Linux's encryption tools and SigmaOS's security features.
 
 ## Features
 
