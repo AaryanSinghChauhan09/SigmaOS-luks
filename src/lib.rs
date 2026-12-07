@@ -55,7 +55,7 @@ impl Cipher {
     }
 
     /// Parses a cipher from string.
-    pub fn from_str(s: &str) -> Self {
+    pub fn parse(s: &str) -> Self {
         match s {
             "aes-xts-plain64" => Cipher::AesXtsPlain64,
             "aes-xts-benbi" => Cipher::AesXtsBenbi,
@@ -106,7 +106,7 @@ impl HashAlgorithm {
     }
 
     /// Parses a hash algorithm from string.
-    pub fn from_str(s: &str) -> Self {
+    pub fn parse(s: &str) -> Self {
         match s {
             "sha256" => HashAlgorithm::Sha256,
             "sha512" => HashAlgorithm::Sha512,
@@ -525,20 +525,20 @@ mod tests {
 
     #[test]
     fn test_cipher_parsing() {
-        assert_eq!(Cipher::from_str("aes-xts-plain64"), Cipher::AesXtsPlain64);
-        assert_eq!(Cipher::from_str("aes-xts-benbi"), Cipher::AesXtsBenbi);
+        assert_eq!(Cipher::parse("aes-xts-plain64"), Cipher::AesXtsPlain64);
+        assert_eq!(Cipher::parse("aes-xts-benbi"), Cipher::AesXtsBenbi);
         assert_eq!(
-            Cipher::from_str("_custom._cipher"),
+            Cipher::parse("_custom._cipher"),
             Cipher::Custom("_custom._cipher".to_string())
         );
     }
 
     #[test]
     fn test_hash_algorithm_parsing() {
-        assert_eq!(HashAlgorithm::from_str("sha256"), HashAlgorithm::Sha256);
-        assert_eq!(HashAlgorithm::from_str("sha512"), HashAlgorithm::Sha512);
+        assert_eq!(HashAlgorithm::parse("sha256"), HashAlgorithm::Sha256);
+        assert_eq!(HashAlgorithm::parse("sha512"), HashAlgorithm::Sha512);
         assert_eq!(
-            HashAlgorithm::from_str("_custom._hash"),
+            HashAlgorithm::parse("_custom._hash"),
             HashAlgorithm::Custom("_custom._hash".to_string())
         );
     }
