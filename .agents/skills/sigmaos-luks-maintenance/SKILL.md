@@ -1,6 +1,6 @@
 ---
 name: sigmaos-luks-maintenance
-description: Maintain SigmaOS-luks (sigmaos): LUKS disk encryption helpers for SigmaOS
+description: "Maintain SigmaOS-luks (sigmaos): LUKS disk encryption helpers for SigmaOS"
 ---
 
 # SigmaOS-luks Maintenance & Parity Skill
