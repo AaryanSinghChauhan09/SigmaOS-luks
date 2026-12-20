@@ -30,3 +30,5 @@ cargo fmt
 ## Repository Skill
 
 - Read `.agents/skills/sigmaos-luks-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
+- Also load `~/.agents/skills/sigmaos-universal-component-maintenance/SKILL.md` (universal rules for all SigmaOS repos).
+- Also load `~/.agents/skills/sigmaos-security-auth-maintenance/SKILL.md` (domain-specific rules).
