@@ -1,62 +1,61 @@
 # SigmaOS-luks
 
-LUKS disk encryption helpers for SigmaOS.
+LUKS device/volume **state registry** for SigmaOS — tracks which block
+devices are LUKS-formatted and which named volumes are open/mounted.
 
-## Purpose
+- **Category:** Security
+- **Language:** Rust
 
-Provides tools and utilities for managing LUKS (Linux Unified Key Setup) disk encryption on SigmaOS systems. Inspired by Arch Linux's encryption tools and SigmaOS's security features.
+> **Scope note:** this component does **not** perform encryption. It
+> keeps a JSON registry (`$XDG_STATE_HOME/sigmaos/luks.json`, fallback
+> `/var/lib/sigmaos/luks.json`) of device and volume state. `format`
+> marks a device as LUKS, and `open`/`close` flip in-memory volume
+> flags — no `cryptsetup` calls, key management, or header operations
+> happen here. Actual disk encryption on SigmaOS is done by
+> `cryptsetup`/`systemd-cryptsetup` (see `SigmaOS-install --encrypt`
+> and the Debian d-i preseed path in `SigmaOS-ISO`).
 
-## Features
+## Model
 
-- **Format**: Create encrypted partitions and containers
-- **Open/Close**: Manage encrypted volumes
-- **Key management**: Add/remove/change passphrases
-- **Backup/Restore**: Backup and restore LUKS headers
-- **Status**: Check encryption status
-- **Benchmark**: Test encryption performance
+- `LuksManager` → `LuksState` (enabled flag, device map, timestamps)
+- `LuksDevice` per block device → `EncryptedVolume` records with a
+  `LuksConfig` (cipher `aes-xts-plain64`, 512-bit key, SHA-512,
+  100k PBKDF iterations, LUKS2 — defaults only; not applied anywhere)
+- Volumes carry open/closed state and an optional mount point
 
-## Usage
+## CLI
 
-```bash
-# Format a partition
-sigmaos-luks format /dev/sda2
-
-# Open encrypted volume
-sigmaos-luks open /dev/sda2 mydata
-
-# Close encrypted volume
-sigmaos-luks close mydata
-
-# Add key
-sigmaos-luks add-key /dev/sda2
-
-# Remove key
-sigmaos-luks remove-key /dev/sda2
-
-# Change passphrase
-sigmaos-luks change-passphrase /dev/sda2
-
-# Backup header
-sigmaos-luks backup-header /dev/sda2
-
-# Restore header
-sigmaos-luks restore-header /dev/sda2 backup.img
-
-# Check status
-sigmaos-luks status /dev/sda2
-
-# Benchmark
-sigmaos-luks benchmark
+```
+sigmaos-luks register <device>              # track a device
+sigmaos-luks unregister <device>
+sigmaos-luks list                           # all registered devices
+sigmaos-luks format <device>                # mark device as LUKS
+sigmaos-luks is-luks <device>               # check flag
+sigmaos-luks add-volume <device> <name>     # create volume record
+sigmaos-luks remove-volume <device> <name>
+sigmaos-luks open <device> <name>           # mark volume open
+sigmaos-luks close <device> <name>
+sigmaos-luks set-mount <device> <name> <path>
+sigmaos-luks list-volumes                   # all volumes
+sigmaos-luks list-open                      # open volumes only
+sigmaos-luks enable / disable               # master switch
+sigmaos-luks status                         # counts + enabled flag
 ```
 
-## Security
+## Build & Test
 
-- Uses AES-XTS-plain64 with 512-bit keys by default
-- PBKDF2 key derivation with 100000 iterations
-- Secure memory handling (mlock)
-- Header checksums for integrity
+```sh
+cargo build
+cargo test --offline
+cargo clippy
+cargo fmt
+```
+
+Part of the SigmaOS multi-repository component ecosystem.
 
 ## See Also
 
-- [SigmaOS-tpm](https://github.com/AaryanSinghChauhan09/SigmaOS-tpm) — TPM integration
+- [SigmaOS-tpm](https://github.com/AaryanSinghChauhan09/SigmaOS-tpm) — TPM 2.0 utility (tpm2-tools wrapper)
+- [SigmaOS-install](https://github.com/AaryanSinghChauhan09/SigmaOS-install) — installer with `--encrypt` LUKS2 path
+- [SigmaOS-secureboot](https://github.com/AaryanSinghChauhan09/SigmaOS-secureboot) — MOK enrolment + EFI signing
 - [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — ISO build system
