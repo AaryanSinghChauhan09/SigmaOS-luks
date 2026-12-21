@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-luks` code, tests, manifests, or docu
 | **Category** | Security |
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Not declared in COMPONENT.toml |
 | **Provides** | "disk_encryption", "security" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Stable
+- **Test Evidence:** Manual testing of LUKS operations
+- **Next Milestone:** Add TPM integration
+- **CI Workflows:** ci.yml
+- **Git State:** `main` @ c9feb34; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
