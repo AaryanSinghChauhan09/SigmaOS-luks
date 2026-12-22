@@ -55,7 +55,7 @@ Part of the SigmaOS multi-repository component ecosystem.
 
 ## See Also
 
-- [SigmaOS-tpm](https://github.com/AaryanSinghChauhan09/SigmaOS-tpm) — TPM 2.0 utility (tpm2-tools wrapper)
+- [SigmaOS-tpm](https://github.com/AaryanSinghChauhan09/SigmaOS-tpm) — TPM 2.0 utility (tpm2-tools wrapper) — TPM (Trusted Platform Module) security tools for SigmaOS
 - [SigmaOS-install](https://github.com/AaryanSinghChauhan09/SigmaOS-install) — installer with `--encrypt` LUKS2 path
 - [SigmaOS-secureboot](https://github.com/AaryanSinghChauhan09/SigmaOS-secureboot) — MOK enrolment + EFI signing
 - [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — ISO build system
