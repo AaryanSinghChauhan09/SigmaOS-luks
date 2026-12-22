@@ -6,7 +6,7 @@ LUKS disk encryption helpers for SigmaOS
 
 SigmaOS-luks is a SigmaOS component. **Kind:** security · **Category:** sigmaos
 
-**Provides:** `disk_encryption` `security`
+**Provides:** `disk_encryption`, `security`
 
 **Depends on:** (none)
 
