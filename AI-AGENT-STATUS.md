@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** `disk_encryption`, `security`
+- **Provides:** disk_encryption, security
 - **Depends on:** —
 
 ## What's next
