@@ -53,6 +53,12 @@ cargo fmt
 
 Part of the SigmaOS multi-repository component ecosystem.
 
+## What's next
+
+- Declared next milestone: Add TPM integration
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## See Also
 
 - [SigmaOS-tpm](https://github.com/AaryanSinghChauhan09/SigmaOS-tpm) — TPM 2.0 utility (tpm2-tools wrapper) — TPM (Trusted Platform Module) security tools for SigmaOS
