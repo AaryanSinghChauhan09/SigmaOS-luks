@@ -8,6 +8,7 @@ kind = "security"
 version = "0.1.0"
 format = "source"
 id = "sigmaos-luks"
+language = "rust"
 license = "GPL-3.0-or-later"
 description = "LUKS disk encryption helpers for SigmaOS"
 
